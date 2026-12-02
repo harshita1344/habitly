@@ -1,11 +1,85 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Habitly</title>
-</head>
 
+<html lang="en">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Habitly | Track Your Habits</title>
+
+<!-- Connecting external CSS file -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
 <body>
-    <h1>Habitly</h1>
-    <h2>Created by Harshita Singh</h2>
+    <header class ="header">
+        <div class="header content">
+            <h1>Habitly</h1>
+            <p>Wednesday , 2 December 2026</p>
+        </div>
+    </header>
+
+<main class ="container">
+    <section class="welcome">
+        <h2>Good Morning</h2>
+        <p>Small steps everyday lead to big changes.</p>
+    </section>
+    <section class="stats">
+        <div class ="stat card">
+            <h3>Done Today</h3>
+            <p>3/5</p>
+        </div>
+        <div class="stat card">
+            <h3>Best Streak</h3>
+            <p>12 Days</p>
+            </div>
+        <div class="stat card">
+            <h3>This Week</h3>
+            <p>78%</p>
+        </div>
+    </section>
+    <section class="habits">
+        <h2>My Daily Habits</h2>
+        <div class="habit-grid">
+          <div class="habit-card">
+              <span class="emoji">📚</span>
+              <h3>Read 20 Pages</h3>
+              <p>🔥 7 Day Streak</p>
+              <button>Complete</button>
+          </div>
+            <div class="habit-card">
+                <span class="emoji">💧</span>
+                <h3></h3>Drink 2L Water</h3>
+                <p>🔥 1Day Streak</p>
+                <button>Complete</button>
+            </div>
+            <div class="habit-card">
+                <span class="emoji">🏃</span>
+              <h3>Morning Exercise</h3>
+                <p>🔥5 Day Streak</p>
+                <button>Complete</button>
+            </div>
+            <div class="habit-card">
+                <span class="emoji">🧘</span>
+                <h3>Meditation</h3>
+                <p>🔥9 Day Streak</p>
+                <button>Complete</button>
+            </div>
+            <div class="habit-card">
+                <span class="emoji">💻</span>
+                <h3>Learn Coding</h3>
+                <p>🔥15 Day Streak</p>
+                <button>Complete</button>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+    <p>Built with the CodGen Frontend Internship | codgen.in</p>
+</footer>
 </body>
 </html>
