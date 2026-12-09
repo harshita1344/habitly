@@ -43,3 +43,80 @@ function renderHabits() {
 }
 //calling the render function
 renderHabits();
+let selectedEmoji = "📚";
+
+const habitForm = document.getElementById("habitForm");
+
+const habitInput = document.getElementById("habitInput");
+
+const formMessage = document.getElementById("formMessage");
+
+
+// Emoji selection
+
+document.querySelectorAll(".emoji-option").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        selectedEmoji = this.dataset.emoji;
+
+        document.querySelectorAll(".emoji-option").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+
+    });
+
+});
+
+
+// Add habit
+
+habitForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = habitInput.value.trim();
+
+    if (name === "") {
+
+        formMessage.textContent = "Please enter a habit name.";
+
+        return;
+
+    }
+
+    const duplicate = habits.some(
+        habit => habit.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+
+        formMessage.textContent = "This habit already exists!";
+
+        return;
+
+    }
+
+    const newHabit = {
+
+        id: Date.now(),
+
+        name: name,
+
+        emoji: selectedEmoji,
+
+        completedDates: []
+
+    };
+
+    habits.push(newHabit);
+
+    renderHabits();
+
+    habitInput.value = "";
+
+    formMessage.textContent = "";
+
+});
