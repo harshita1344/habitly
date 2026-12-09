@@ -26,9 +26,13 @@ function createHabitCard(habit) {
 
             <h3>${habit.emoji} ${habit.name}</h3>
 
-            <button>Complete</button>
+            <button data-action="toggle" data-id="${habit.id}">
+                Complete
+            </button>
 
-            <button>Delete</button>
+            <button data-action="delete" data-id="${habit.id}">
+                Delete
+            </button>
 
         </div>
     `;
@@ -118,5 +122,28 @@ habitForm.addEventListener("submit", function(event) {
     habitInput.value = "";
 
     formMessage.textContent = "";
+
+});
+document.getElementById("habitsContainer").addEventListener("click", function(event) {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+
+    if (button.dataset.action === "delete") {
+
+        const confirmDelete = confirm("Are you sure you want to delete this habit?");
+
+        if (confirmDelete) {
+
+            habits = habits.filter(habit => habit.id !== id);
+
+            renderHabits();
+
+        }
+
+    }
 
 });
