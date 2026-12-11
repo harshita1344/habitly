@@ -68,7 +68,7 @@ function renderHabits() {
 
         container.innerHTML = `
             <div class="empty-state">
-                <h3>No habits yet!</h3>
+                <h3>No habits yet! 🌱</h3>
                 <p>Start building better habits today.</p>
             </div>
         `;
