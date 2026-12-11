@@ -263,3 +263,59 @@ button:hover {
     }
 
 }
+.add-habit-section {
+    margin: 20px 0;
+}
+
+#habitForm {
+    display: flex;
+    gap: 10px;
+}
+
+#habitInput {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    flex: 1;
+}
+
+.emoji-option {
+    padding: 8px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.emoji-option.selected {
+    border: 2px solid teal;
+}
+
+.habit-card {
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.completed {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px;
+}
+
+.quote-card {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    background: #e8f5f2;
+}
+
+#formMessage {
+    color: #dc2626;
+}
