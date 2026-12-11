@@ -64,7 +64,20 @@ function renderHabits() {
 
     const container = document.getElementById("habitsContainer");
 
-    container.innerHTML = habits.map(createHabitCard).join("");
+    if (habits.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>No habits yet!</h3>
+                <p>Start building better habits today.</p>
+            </div>
+        `;
+
+    } else {
+
+        container.innerHTML = habits.map(createHabitCard).join("");
+
+    }
 
     updateSummary();
 
