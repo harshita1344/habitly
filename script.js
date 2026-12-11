@@ -140,6 +140,9 @@ document.getElementById("habitsContainer").addEventListener("click", function(ev
 
     const id = Number(button.dataset.id);
 
+
+    // DELETE HABIT
+
     if (button.dataset.action === "delete") {
 
         const confirmDelete = confirm("Are you sure you want to delete this habit?");
@@ -154,4 +157,32 @@ document.getElementById("habitsContainer").addEventListener("click", function(ev
 
     }
 
+
+    // COMPLETE HABIT
+
+    if (button.dataset.action === "toggle") {
+
+        const today = new Date().toLocaleDateString('en-CA');
+
+        const habit = habits.find(habit => habit.id === id);
+
+        if (habit.completedDates.includes(today)) {
+
+            habit.completedDates = habit.completedDates.filter(
+                date => date !== today
+            );
+
+        } else {
+
+            habit.completedDates.push(today);
+
+        }
+
+        renderHabits();
+
+    }
+
 });
+    
+
+
