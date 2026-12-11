@@ -45,12 +45,28 @@ function createHabitCard(habit) {
         </div>
     `;
 }
+function updateSummary() {
+
+    const today = new Date().toLocaleDateString('en-CA');
+
+    const total = habits.length;
+
+    const completed = habits.filter(
+        habit => habit.completedDates.includes(today)
+    ).length;
+
+    document.getElementById("doneToday").textContent =
+        `${completed}/${total}`;
+
+}
 //function to display the habit cards
 function renderHabits() {
 
     const container = document.getElementById("habitsContainer");
 
     container.innerHTML = habits.map(createHabitCard).join("");
+
+    updateSummary();
 
 }
 //calling the render function
