@@ -152,10 +152,11 @@ habitForm.addEventListener("submit", function(event) {
 
     };
 
-    habits.push(newHabit);
+   habits.push(newHabit);
 
-    renderHabits();
+saveHabits();
 
+renderHabits();
     habitInput.value = "";
 
     formMessage.textContent = "";
@@ -178,10 +179,11 @@ document.getElementById("habitsContainer").addEventListener("click", function(ev
 
         if (confirmDelete) {
 
-            habits = habits.filter(habit => habit.id !== id);
+          habits = habits.filter(habit => habit.id !== id);
 
-            renderHabits();
+saveHabits();
 
+renderHabits();
         }
 
     }
@@ -206,12 +208,57 @@ document.getElementById("habitsContainer").addEventListener("click", function(ev
             habit.completedDates.push(today);
 
         }
+        saveHabits();
 
         renderHabits();
 
     }
 
 });
-    
+// Function to save habits in Local Storage
+
+function saveHabits() {
+
+    try {
+
+        localStorage.setItem("habitlyHabits", JSON.stringify(habits));
+
+    } catch (error) {
+
+        console.error("Unable to save habits:", error);
+
+    }
+
+}
+// Function to load habits from Local Storage
+
+function loadHabits() {
+
+    try {
+
+        const savedHabits = localStorage.getItem("habitlyHabits");
+
+        if (savedHabits !== null) {
+
+            const parsedHabits = JSON.parse(savedHabits);
+
+            if (Array.isArray(parsedHabits)) {
+
+                habits = parsedHabits;
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Unable to load habits:", error);
+
+    }
+
+}
+loadHabits();
+
+renderHabits();
 
 
