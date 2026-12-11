@@ -258,6 +258,64 @@ function loadHabits() {
 
 }
 loadHabits();
+async function fetchDailyQuote() {
+
+    const quoteText = document.getElementById("quoteText");
+
+    const quoteAuthor = document.getElementById("quoteAuthor");
+
+    quoteText.textContent = "Loading...";
+
+    const fallbackQuotes = [
+
+        {
+            quote: "Small steps every day lead to big results.",
+            author: "Unknown"
+        },
+
+        {
+            quote: "Success is the sum of small efforts repeated daily.",
+            author: "Robert Collier"
+        },
+
+        {
+            quote: "Great things are done by a series of small things brought together.",
+            author: "Vincent van Gogh"
+        }
+
+    ];
+
+    try {
+
+        const response = await fetch(
+            "https://dummyjson.com/quotes/random"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch quote");
+        }
+
+        const data = await response.json();
+
+        quoteText.textContent = `"${data.quote}"`;
+
+        quoteAuthor.textContent = `— ${data.author}`;
+
+    } catch (error) {
+
+        console.error("Quote API error:", error);
+
+        const randomQuote = fallbackQuotes[
+            Math.floor(Math.random() * fallbackQuotes.length)
+        ];
+
+        quoteText.textContent = `"${randomQuote.quote}"`;
+
+        quoteAuthor.textContent = `— ${randomQuote.author}`;
+
+    }
+
+}
 
 renderHabits();
 
