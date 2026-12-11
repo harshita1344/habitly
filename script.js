@@ -21,13 +21,21 @@ let habits = [
 //function to make habit card for each habit
 function createHabitCard(habit) {
 
+    const today = new Date().toLocaleDateString('en-CA');
+
+    const isCompleted = habit.completedDates.includes(today);
+
     return `
         <div class="habit-card">
 
             <h3>${habit.emoji} ${habit.name}</h3>
 
-            <button data-action="toggle" data-id="${habit.id}">
-                Complete
+            <button
+                data-action="toggle"
+                data-id="${habit.id}"
+                class="${isCompleted ? 'completed' : ''}"
+            >
+                ${isCompleted ? 'Completed ✓' : 'Complete'}
             </button>
 
             <button data-action="delete" data-id="${habit.id}">
