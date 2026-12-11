@@ -316,6 +316,7 @@ async function fetchDailyQuote() {
     }
 
 }
+fetchDailyQuote();
 
 renderHabits();
 
