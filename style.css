@@ -319,3 +319,151 @@ button:hover {
 #formMessage {
     color: #dc2626;
 }
+/* WEEKLY PROGRESS SECTION */
+
+.weekly-section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.weekly-section h2 {
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.weekly-section p {
+    color: #777;
+    margin-bottom: 25px;
+}
+/* WEEKLY CHART */
+
+.weekly-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 15px;
+    height: 200px;
+    padding: 15px 5px 0;
+    border-bottom: 2px solid #eee;
+}
+
+.chart-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    height: 100%;
+    gap: 8px;
+}
+
+.chart-bar-container {
+    height: 150px;
+    width: 100%;
+    max-width: 45px;
+    display: flex;
+    align-items: flex-end;
+    background: #f0f0f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    background: #8b5cf6;
+    border-radius: 8px;
+    transition: height 0.3s ease;
+}
+
+.chart-day.today .chart-bar {
+    background: #14b8a6;
+}
+
+.chart-day span {
+    font-size: 13px;
+    color: #666;
+}
+
+.chart-day.today span {
+    color: #14b8a6;
+    font-weight: bold;
+}
+
+.chart-percentage {
+    font-size: 11px;
+    color: #777;
+}
+/* HABIT FILTERS */
+
+.filter-container {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    background: white;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    background: #f3f0ff;
+}
+
+.filter-btn.active {
+    background: #8b5cf6;
+    color: white;
+    border-color: #8b5cf6;
+}
+/* HABIT STREAK */
+
+.habit-streak {
+    font-size: 14px;
+    color: #f59e0b;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .weekly-section {
+        padding: 15px;
+    }
+
+    .weekly-chart {
+        gap: 6px;
+        height: 170px;
+    }
+
+    .chart-bar-container {
+        height: 120px;
+        max-width: 32px;
+    }
+
+    .chart-day span {
+        font-size: 11px;
+    }
+
+    .filter-container {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+}
+
