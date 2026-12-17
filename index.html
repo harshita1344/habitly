@@ -44,13 +44,26 @@
         
         <div class="stat card">
             <h3>Best Streak</h3>
-            <p>12 Days</p>
+              <p id="bestStreak">0 Days</p>
             </div>
         <div class="stat card">
             <h3>This Week</h3>
-            <p>78%</p>
+            <p id="thisWeek">0%</p>
         </div>
     </section>
+    <section class="weekly-section">
+
+    <h2>Weekly Progress</h2>
+
+    <p>Your habit completion over the last 7 days.</p>
+
+    <div id="weeklyChart" class="weekly-chart">
+
+        <!-- JavaScript will generate chart bars here -->
+
+    </div>
+
+</section>
     <div class="add-habit-section">
 
     <form id="habitForm">
@@ -84,8 +97,22 @@
 </div>
     <section class="habits">
         <h2>My Daily Habits</h2>
-        <div class="habit-grid">
-         <div id="habitsContainer">
+        <div class="filter-container">
+
+    <button class="filter-btn active" data-filter="all">
+        All
+    </button>
+
+    <button class="filter-btn" data-filter="done">
+        Done Today
+    </button>
+
+    <button class="filter-btn" data-filter="pending">
+        Pending
+    </button>
+
+</div>
+        <div class="habit-grid" div id="habitsContainer">
 </div>
         </div>
     </section>
