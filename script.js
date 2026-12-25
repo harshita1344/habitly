@@ -1034,11 +1034,37 @@ async function fetchDailyQuote() {
 
 
 // ==========================================
+// DISPLAY CURRENT DATE
+// ==========================================
+
+function updateCurrentDate() {
+
+    const dateElement = document.getElementById("currentDate");
+
+    if (!dateElement) return;
+
+    const today = new Date();
+
+    dateElement.textContent = today.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+// ==========================================
 // 18. INITIALIZE APPLICATION
 // ==========================================
 
 function initializeApp() {
+ updateCurrentDate();
 
+    initializeTheme();
+
+    loadHabits();
+
+    updateFilterButtons();
     // Set the saved or system theme first.
 
     initializeTheme();
