@@ -20,6 +20,16 @@
             <h1>🌱Habitly</h1>
             <p>Wednesday , 2 December 2026</p>
         </div>
+<button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Switch to dark mode"
+    title="Switch theme"
+>
+    <span id="themeIcon" aria-hidden="true">🌙</span>
+</button>
+
     </header>
 
 <main class ="container">
@@ -99,15 +109,24 @@
         <h2>My Daily Habits</h2>
         <div class="filter-container">
 
-    <button class="filter-btn active" data-filter="all">
+      <button
+        class="filter-btn active"
+        data-filter="all"
+        aria-pressed="true">
         All
     </button>
 
-    <button class="filter-btn" data-filter="done">
+    <button
+        class="filter-btn"
+        data-filter="done"
+        aria-pressed="false">
         Done Today
     </button>
 
-    <button class="filter-btn" data-filter="pending">
+    <button
+        class="filter-btn"
+        data-filter="pending"
+        aria-pressed="false">
         Pending
     </button>
 
