@@ -1,3 +1,13 @@
+
+// ==========================================
+// HABITLY - WEEK 4 FINAL SCRIPT
+// ==========================================
+
+
+// ==========================================
+// 1. INITIAL HABITS
+// ==========================================
+
 let habits = [
     {
         id: 1,
@@ -19,18 +29,39 @@ let habits = [
     }
 ];
 
-// GET DATE STRING
+let currentFilter = "all";
+let selectedEmoji = "📚";
+
+let recentlyCompletedHabitId = null;
+
+
+// ==========================================
+// 2. DATE FUNCTIONS
+// ==========================================
+
+// Returns today's date or a previous date
+// in YYYY-MM-DD format.
+
 function getDateString(daysAgo = 0) {
 
-    const d = new Date();
+    const date = new Date();
 
-    d.setDate(d.getDate() - daysAgo);
+    date.setDate(date.getDate() - daysAgo);
 
-    return d.toLocaleDateString('en-CA');
+    const year = date.getFullYear();
 
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 }
 
-// CALCULATE CURRENT STREAK
+
+// ==========================================
+// 3. STREAK CALCULATION
+// ==========================================
+
 function calculateStreak(completedDates) {
 
     if (!completedDates || completedDates.length === 0) {
@@ -51,17 +82,170 @@ function calculateStreak(completedDates) {
         streak++;
 
         daysAgo++;
-
     }
 
     return streak;
-
 }
 
-// CURRENT SELECTED FILTER
-let currentFilter = "all";
 
-// FILTER HABITS
+// ==========================================
+// 4. THEME SWITCHING
+// ==========================================
+
+const THEME_KEY = "habitlyTheme";
+
+const themeToggle = document.getElementById("themeToggle");
+
+const themeIcon = document.getElementById("themeIcon");
+
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+
+// Apply the selected theme.
+
+function applyTheme(theme, savePreference = true) {
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    // Update theme button icon and accessibility labels.
+
+    if (themeIcon) {
+        themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    if (themeToggle) {
+
+        const isDark = theme === "dark";
+
+        themeToggle.setAttribute("aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+
+        themeToggle.title = isDark
+            ? "Switch to light mode"
+            : "Switch to dark mode";
+    }
+
+    // Update browser theme color if the meta tag exists.
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    if (themeColor) {
+        themeColor.setAttribute(
+            "content",
+            theme === "dark" ? "#121827" : "#f4f7fb"
+        );
+    }
+
+    // Save the user's preference.
+
+    if (savePreference) {
+
+        try {
+            localStorage.setItem(THEME_KEY, theme);
+        } catch (error) {
+            console.error("Unable to save theme preference:", error);
+        }
+    }
+}
+
+
+// Load saved theme or use the system preference.
+
+function initializeTheme() {
+
+    let savedTheme = null;
+
+    try {
+        savedTheme = localStorage.getItem(THEME_KEY);
+    } catch (error) {
+        console.error("Unable to read saved theme:", error);
+    }
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+
+        applyTheme(savedTheme, false);
+
+    } else {
+
+        const preferredTheme = systemTheme.matches ? "dark" : "light";
+
+        applyTheme(preferredTheme, false);
+    }
+}
+
+
+// Theme toggle button event.
+
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", function () {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(newTheme);
+    });
+}
+
+
+// Detect system theme changes.
+// Only follow them when the user has not saved a preference.
+
+if (systemTheme.addEventListener) {
+
+    systemTheme.addEventListener("change", function (event) {
+
+        let savedTheme = null;
+
+        try {
+            savedTheme = localStorage.getItem(THEME_KEY);
+        } catch (error) {
+            console.error("Unable to read theme preference:", error);
+        }
+
+        if (!savedTheme) {
+
+            applyTheme(event.matches ? "dark" : "light", false);
+        }
+    });
+}
+
+
+// ==========================================
+// 5. ACCESSIBLE ANIMATIONS
+// ==========================================
+
+// Respect the user's reduced-motion preference.
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+
+// Animate an element using the Web Animations API.
+
+function animateElement(element, keyframes, options) {
+
+    if (!element || reducedMotion.matches) {
+        return;
+    }
+
+    if (typeof element.animate === "function") {
+
+        element.animate(keyframes, options);
+    }
+}
+
+
+// ==========================================
+// 6. FILTER HABITS
+// ==========================================
+
 function getFilteredHabits() {
 
     const today = getDateString(0);
@@ -71,7 +255,6 @@ function getFilteredHabits() {
         return habits.filter(habit =>
             habit.completedDates.includes(today)
         );
-
     }
 
     if (currentFilter === "pending") {
@@ -79,74 +262,134 @@ function getFilteredHabits() {
         return habits.filter(habit =>
             !habit.completedDates.includes(today)
         );
-
     }
 
     return habits;
-
 }
-// FILTER BUTTON EVENTS
+
+
+// Update active filter and accessibility state.
+
+function updateFilterButtons() {
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+        const isActive = button.dataset.filter === currentFilter;
+
+        button.classList.toggle("active", isActive);
+
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+}
+
+
+// Filter button events.
 
 document.querySelectorAll(".filter-btn").forEach(button => {
 
-    button.addEventListener("click", function() {
+    button.addEventListener("click", function () {
 
         currentFilter = this.dataset.filter;
 
-        // Remove active class from all buttons
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        // Activate selected button
-
-        this.classList.add("active");
+        updateFilterButtons();
 
         renderHabits();
-
     });
-
 });
 
-//function to make habit card for each habit
+
+// ==========================================
+// 7. SAFE HTML TEXT
+// ==========================================
+
+// Prevent habit names from being interpreted as HTML.
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+    });
+}
+
+
+// ==========================================
+// 8. CREATE HABIT CARDS
+// ==========================================
+
 function createHabitCard(habit) {
-const today = getDateString(0);
-    
+
+    const today = getDateString(0);
+
     const isCompleted = habit.completedDates.includes(today);
 
+    const streak = calculateStreak(habit.completedDates);
+
+    const safeName = escapeHTML(habit.name);
+
+    const safeEmoji = escapeHTML(habit.emoji);
+
+    const streakAnimation =
+        recentlyCompletedHabitId !== null &&
+        String(recentlyCompletedHabitId) === String(habit.id)
+            ? "streak-bump"
+            : "";
+
     return `
+
         <div class="habit-card">
 
-            <h3>${habit.emoji} ${habit.name}</h3>
-             <p class="habit-streak">
-            🔥 ${calculateStreak(habit.completedDates)} Day Streak
-        </p>
+            <h3>${safeEmoji} ${safeName}</h3>
+
+            <p class="habit-streak ${streakAnimation}">
+                🔥 ${streak} Day Streak
+            </p>
 
             <button
+                type="button"
                 data-action="toggle"
-                data-id="${habit.id}"
-                class="${isCompleted ? 'completed' : ''}"
+                data-id="${escapeHTML(habit.id)}"
+                class="complete-btn ${isCompleted ? "completed" : ""}"
+                aria-label="${isCompleted ? "Mark" : "Complete"} ${safeName}"
+                aria-pressed="${isCompleted}"
             >
-                ${isCompleted ? 'Completed ✓' : 'Complete'}
+                ${isCompleted ? "Completed ✓" : "Complete"}
             </button>
 
-            <button data-action="delete" data-id="${habit.id}">
+            <button
+                type="button"
+                data-action="delete"
+                data-id="${escapeHTML(habit.id)}"
+                class="delete-btn"
+                aria-label="Delete ${safeName}"
+            >
                 Delete
             </button>
 
         </div>
+
     `;
 }
 
 
-//function to display the habit cards
-// RENDER HABITS
+// ==========================================
+// 9. RENDER HABITS
+// ==========================================
+
 function renderHabits() {
 
     const container = document.getElementById("habitsContainer");
 
-    // Get habits according to the selected filter
+    if (!container) return;
+
     const filteredHabits = getFilteredHabits();
 
     if (filteredHabits.length === 0) {
@@ -154,65 +397,83 @@ function renderHabits() {
         if (habits.length === 0) {
 
             container.innerHTML = `
+
                 <div class="empty-state">
+
                     <h3>No habits yet! 🌱</h3>
+
                     <p>Start building better habits today.</p>
+
                 </div>
+
             `;
 
         } else {
 
             container.innerHTML = `
-                <div class="empty-state">
-                    <h3>No matching habits! 🌱</h3>
-                    <p>Try selecting another filter.</p>
-                </div>
-            `;
 
+                <div class="empty-state">
+
+                    <h3>No matching habits! 🌱</h3>
+
+                    <p>Try selecting another filter.</p>
+
+                </div>
+
+            `;
         }
 
     } else {
 
-        container.innerHTML = filteredHabits.map(createHabitCard).join("");
+        container.innerHTML = filteredHabits
+            .map(createHabitCard)
+            .join("");
 
     }
 
-   
+    // Update statistics and chart.
 
     updateInsights();
 
+    // Reset the recently completed habit marker.
+
+    recentlyCompletedHabitId = null;
 }
-let selectedEmoji = "📚";
-
-const habitForm = document.getElementById("habitForm");
-
-const habitInput = document.getElementById("habitInput");
-
-const formMessage = document.getElementById("formMessage");
 
 
-// Emoji selection
+// ==========================================
+// 10. EMOJI SELECTION
+// ==========================================
 
 document.querySelectorAll(".emoji-option").forEach(button => {
 
-    button.addEventListener("click", function() {
+    button.addEventListener("click", function () {
 
         selectedEmoji = this.dataset.emoji;
 
         document.querySelectorAll(".emoji-option").forEach(btn => {
+
             btn.classList.remove("selected");
+
+            btn.setAttribute("aria-pressed", "false");
         });
 
         this.classList.add("selected");
 
+        this.setAttribute("aria-pressed", "true");
     });
-
 });
 
-// GENERATE WEEKLY CHART
+
+// ==========================================
+// 11. WEEKLY PROGRESS CHART
+// ==========================================
+
 function renderWeeklyChart() {
 
     const chart = document.getElementById("weeklyChart");
+
+    if (!chart) return;
 
     chart.innerHTML = "";
 
@@ -221,39 +482,36 @@ function renderWeeklyChart() {
         chart.innerHTML = "<p>No habit data available yet.</p>";
 
         return;
-
     }
 
-    // Get the last 7 days
+    // Display the last seven days.
 
     for (let i = 6; i >= 0; i--) {
 
         const date = getDateString(i);
 
-        // Count completed habits on this date
+        // Count completed habits for this date.
 
         const completedCount = habits.filter(habit =>
             habit.completedDates.includes(date)
         ).length;
 
-        // Calculate percentage
+        // Calculate completion percentage.
 
         const percentage = Math.round(
             (completedCount / habits.length) * 100
         );
 
-        // Get day name
+        // Get day name.
 
         const dayName = new Date(date + "T12:00:00")
             .toLocaleDateString("en-US", {
                 weekday: "short"
             });
 
-        // Check if this is today
-
         const isToday = i === 0;
 
-        // Create chart bar
+        // Create chart bars.
 
         chart.innerHTML += `
 
@@ -265,8 +523,13 @@ function renderWeeklyChart() {
 
                 <div class="chart-bar-container">
 
-                    <div class="chart-bar"
-                         style="height: ${percentage}%;">
+                    <div
+                        class="chart-bar"
+                        style="height: 0%;"
+                        data-height="${percentage}"
+                        role="img"
+                        aria-label="${dayName}: ${percentage}% completion"
+                    >
                     </div>
 
                 </div>
@@ -276,12 +539,27 @@ function renderWeeklyChart() {
             </div>
 
         `;
-
     }
 
+    // Animate chart bars after they are rendered.
+
+    requestAnimationFrame(() => {
+
+        chart.querySelectorAll(".chart-bar").forEach(bar => {
+
+            const targetHeight = bar.dataset.height;
+
+            bar.style.height = `${targetHeight}%`;
+        });
+
+    });
 }
 
-// UPDATE SUMMARY STATISTICS
+
+// ==========================================
+// 12. UPDATE SUMMARY STATISTICS
+// ==========================================
+
 function updateInsights() {
 
     const today = getDateString(0);
@@ -292,8 +570,13 @@ function updateInsights() {
         habit.completedDates.includes(today)
     ).length;
 
-    document.getElementById("doneToday").textContent =
-        `${doneToday}/${habits.length}`;
+    const doneTodayElement = document.getElementById("doneToday");
+
+    if (doneTodayElement) {
+
+        doneTodayElement.textContent =
+            `${doneToday}/${habits.length}`;
+    }
 
 
     // BEST STREAK
@@ -307,13 +590,16 @@ function updateInsights() {
         if (streak > bestStreak) {
 
             bestStreak = streak;
-
         }
-
     });
 
-    document.getElementById("bestStreak").textContent =
-        `${bestStreak} Days`;
+    const bestStreakElement = document.getElementById("bestStreak");
+
+    if (bestStreakElement) {
+
+        bestStreakElement.textContent =
+            `${bestStreak} Days`;
+    }
 
 
     // THIS WEEK
@@ -329,11 +615,8 @@ function updateInsights() {
             if (habit.completedDates.includes(date)) {
 
                 totalCompletions++;
-
             }
-
         });
-
     }
 
     let weeklyPercentage = 0;
@@ -343,138 +626,284 @@ function updateInsights() {
         weeklyPercentage = Math.round(
             (totalCompletions / (habits.length * 7)) * 100
         );
-
     }
 
-    document.getElementById("thisWeek").textContent =
-        `${weeklyPercentage}%`;
+    const thisWeekElement = document.getElementById("thisWeek");
+
+    if (thisWeekElement) {
+
+        thisWeekElement.textContent =
+            `${weeklyPercentage}%`;
+    }
 
 
     // UPDATE WEEKLY CHART
 
     renderWeeklyChart();
-
 }
 
-// Add habit
 
-habitForm.addEventListener("submit", function(event) {
+// ==========================================
+// 13. ADD NEW HABIT
+// ==========================================
 
-    event.preventDefault();
+const habitForm = document.getElementById("habitForm");
 
-    const name = habitInput.value.trim();
+const habitInput = document.getElementById("habitInput");
 
-    if (name === "") {
-
-        formMessage.textContent = "Please enter a habit name.";
-
-        return;
-
-    }
-
-    const duplicate = habits.some(
-        habit => habit.name.toLowerCase() === name.toLowerCase()
-    );
-
-    if (duplicate) {
-
-        formMessage.textContent = "This habit already exists!";
-
-        return;
-
-    }
-
-    const newHabit = {
-
-        id: Date.now(),
-
-        name: name,
-
-        emoji: selectedEmoji,
-
-        completedDates: []
-
-    };
-
-   habits.push(newHabit);
-
-saveHabits();
-
-renderHabits();
-    habitInput.value = "";
-
-    formMessage.textContent = "";
-
-});
-document.getElementById("habitsContainer").addEventListener("click", function(event) {
-
-    const button = event.target.closest("button");
-
-    if (!button) return;
-
-    const id = Number(button.dataset.id);
+const formMessage = document.getElementById("formMessage");
 
 
-    // DELETE HABIT
+if (habitForm && habitInput) {
 
-    if (button.dataset.action === "delete") {
+    habitForm.addEventListener("submit", function (event) {
 
-        const confirmDelete = confirm("Are you sure you want to delete this habit?");
+        event.preventDefault();
 
-        if (confirmDelete) {
+        const name = habitInput.value.trim();
 
-          habits = habits.filter(habit => habit.id !== id);
+        // Validate empty input.
 
-saveHabits();
+        if (name === "") {
 
-renderHabits();
+            if (formMessage) {
+                formMessage.textContent = "Please enter a habit name.";
+            }
+
+            habitInput.focus();
+
+            return;
         }
 
-    }
+        // Validate maximum length.
 
+        if (name.length > 50) {
 
-    // COMPLETE HABIT
+            if (formMessage) {
+                formMessage.textContent =
+                    "Habit name cannot exceed 50 characters.";
+            }
 
-    if (button.dataset.action === "toggle") {
-
-        const today = new Date().toLocaleDateString('en-CA');
-
-        const habit = habits.find(habit => habit.id === id);
-
-        if (habit.completedDates.includes(today)) {
-
-            habit.completedDates = habit.completedDates.filter(
-                date => date !== today
-            );
-
-        } else {
-
-            habit.completedDates.push(today);
-
+            return;
         }
+
+        // Prevent duplicate habits.
+
+        const duplicate = habits.some(habit =>
+            habit.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (duplicate) {
+
+            if (formMessage) {
+                formMessage.textContent =
+                    "This habit already exists!";
+            }
+
+            habitInput.focus();
+
+            return;
+        }
+
+        // Create new habit.
+
+        const newHabit = {
+
+            id: Date.now(),
+
+            name: name,
+
+            emoji: selectedEmoji,
+
+            completedDates: []
+        };
+
+        habits.push(newHabit);
+
         saveHabits();
+
+        // Show all habits after adding a new one.
+
+        currentFilter = "all";
+
+        updateFilterButtons();
 
         renderHabits();
 
-    }
+        // Clear form.
 
-});
-// Function to save habits in Local Storage
+        habitInput.value = "";
+
+        if (formMessage) {
+            formMessage.textContent = "Habit added successfully!";
+        }
+
+        habitInput.focus();
+
+    });
+}
+
+
+// ==========================================
+// 14. DELETE AND COMPLETE HABITS
+// ==========================================
+
+const habitsContainer = document.getElementById("habitsContainer");
+
+
+if (habitsContainer) {
+
+    habitsContainer.addEventListener("click", function (event) {
+
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const id = button.dataset.id;
+
+        const action = button.dataset.action;
+
+        const habit = habits.find(
+            habit => String(habit.id) === String(id)
+        );
+
+        if (!habit) return;
+
+
+        // DELETE HABIT
+
+        if (action === "delete") {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this habit?"
+            );
+
+            if (confirmDelete) {
+
+                habits = habits.filter(
+                    habit => String(habit.id) !== String(id)
+                );
+
+                saveHabits();
+
+                renderHabits();
+            }
+        }
+
+
+        // COMPLETE OR UNCOMPLETE HABIT
+
+        if (action === "toggle") {
+
+            const today = getDateString(0);
+
+            const isCompleted =
+                habit.completedDates.includes(today);
+
+            if (isCompleted) {
+
+                // Remove today's completion.
+
+                habit.completedDates = habit.completedDates.filter(
+                    date => date !== today
+                );
+
+            } else {
+
+                // Add today's completion.
+
+                habit.completedDates.push(today);
+
+                // Remember which habit was completed
+                // so its streak can be animated.
+
+                recentlyCompletedHabitId = habit.id;
+            }
+
+            saveHabits();
+
+            renderHabits();
+
+            // Animate the completion button and streak.
+
+            if (!isCompleted) {
+
+                const card = Array.from(
+                    habitsContainer.querySelectorAll(".habit-card")
+                ).find(card => {
+
+                    const completeButton =
+                        card.querySelector('[data-action="toggle"]');
+
+                    return completeButton &&
+                        String(completeButton.dataset.id) === String(id);
+                });
+
+                if (card) {
+
+                    const completeButton =
+                        card.querySelector(".complete-btn");
+
+                    const streakElement =
+                        card.querySelector(".habit-streak");
+
+                    animateElement(
+                        completeButton,
+                        [
+                            { transform: "scale(1)" },
+                            { transform: "scale(1.12)" },
+                            { transform: "scale(1)" }
+                        ],
+                        {
+                            duration: 350,
+                            easing: "ease-out"
+                        }
+                    );
+
+                    animateElement(
+                        streakElement,
+                        [
+                            { transform: "scale(1)" },
+                            { transform: "scale(1.2)" },
+                            { transform: "scale(1)" }
+                        ],
+                        {
+                            duration: 450,
+                            easing: "ease-out"
+                        }
+                    );
+                }
+            }
+        }
+
+    });
+}
+
+
+// ==========================================
+// 15. SAVE HABITS TO LOCAL STORAGE
+// ==========================================
 
 function saveHabits() {
 
     try {
 
-        localStorage.setItem("habitlyHabits", JSON.stringify(habits));
+        localStorage.setItem(
+            "habitlyHabits",
+            JSON.stringify(habits)
+        );
 
     } catch (error) {
 
         console.error("Unable to save habits:", error);
 
     }
-
 }
-// Function to load habits from Local Storage
+
+
+// ==========================================
+// 16. LOAD HABITS FROM LOCAL STORAGE
+// ==========================================
 
 function loadHabits() {
 
@@ -488,10 +917,39 @@ function loadHabits() {
 
             if (Array.isArray(parsedHabits)) {
 
-                habits = parsedHabits;
+                // Validate saved data before using it.
+
+                habits = parsedHabits
+                    .filter(habit =>
+                        habit &&
+                        typeof habit.name === "string" &&
+                        Array.isArray(habit.completedDates)
+                    )
+                    .map(habit => ({
+
+                        id: habit.id ?? Date.now() + Math.random(),
+
+                        name: habit.name.trim(),
+
+                        emoji: typeof habit.emoji === "string"
+                            ? habit.emoji
+                            : "🌱",
+
+                        // Remove invalid and duplicate dates.
+
+                        completedDates: [
+                            ...new Set(
+                                habit.completedDates.filter(date =>
+                                    typeof date === "string" &&
+                                    /^\d{4}-\d{2}-\d{2}$/.test(date)
+                                )
+                            )
+                        ]
+
+                    }))
+                    .filter(habit => habit.name.length > 0);
 
             }
-
         }
 
     } catch (error) {
@@ -499,14 +957,20 @@ function loadHabits() {
         console.error("Unable to load habits:", error);
 
     }
-
 }
+
+
+// ==========================================
+// 17. DAILY MOTIVATIONAL QUOTE
+// ==========================================
 
 async function fetchDailyQuote() {
 
     const quoteText = document.getElementById("quoteText");
 
     const quoteAuthor = document.getElementById("quoteAuthor");
+
+    if (!quoteText || !quoteAuthor) return;
 
     quoteText.textContent = "Loading...";
 
@@ -536,10 +1000,16 @@ async function fetchDailyQuote() {
         );
 
         if (!response.ok) {
+
             throw new Error("Failed to fetch quote");
         }
 
         const data = await response.json();
+
+        if (!data.quote || !data.author) {
+
+            throw new Error("Invalid quote response");
+        }
 
         quoteText.textContent = `"${data.quote}"`;
 
@@ -548,6 +1018,8 @@ async function fetchDailyQuote() {
     } catch (error) {
 
         console.error("Quote API error:", error);
+
+        // Use a fallback quote if the API is unavailable.
 
         const randomQuote = fallbackQuotes[
             Math.floor(Math.random() * fallbackQuotes.length)
@@ -558,13 +1030,62 @@ async function fetchDailyQuote() {
         quoteAuthor.textContent = `— ${randomQuote.author}`;
 
     }
+}
+
+
+// ==========================================
+// 18. INITIALIZE APPLICATION
+// ==========================================
+
+function initializeApp() {
+
+    // Set the saved or system theme first.
+
+    initializeTheme();
+
+    // Load saved habits.
+
+    loadHabits();
+
+    // Set the initial filter state.
+
+    updateFilterButtons();
+
+    // Set initial emoji accessibility state.
+
+    document.querySelectorAll(".emoji-option").forEach(button => {
+
+        const isSelected = button.dataset.emoji === selectedEmoji;
+
+        button.classList.toggle("selected", isSelected);
+
+        button.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    // Display habits and statistics.
+
+    renderHabits();
+
+    // Fetch daily motivational quote.
+
+    fetchDailyQuote();
 
 }
-// INITIALIZE APPLICATION
 
-loadHabits();
 
-fetchDailyQuote();
+// Start the application after the HTML is ready.
 
-renderHabits();
+if (document.readyState === "loading") {
 
+    document.addEventListener("DOMContentLoaded", initializeApp);
+
+} else {
+
+    initializeApp();
+
+}
+
+
+// ==========================================
+// END OF HABITLY WEEK 4 SCRIPT
+// ==========================================
