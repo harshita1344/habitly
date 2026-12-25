@@ -1,145 +1,385 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 
-<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
 
-<title>Habitly | Track Your Habits</title>
+    <meta charset="UTF-8">
 
-<!-- Connecting external CSS file -->
-<link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google Font -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#F8FAFC">
+
+    <meta name="description" content="Habitly helps you build better daily habits, track your progress, and maintain consistency through daily streaks.">
+
+    <title>Habitly | Track Your Habits</title>
+
+
+    <!-- Connecting external CSS file -->
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
+
+
 <body>
-    <header class ="header">
-        <div class="header content">
-            <h1>🌱Habitly</h1>
-            <p>Wednesday , 2 December 2026</p>
+
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <div class="brand">
+
+                <h1>🌱 Habitly</h1>
+
+                <p>Wednesday, 2 December 2026</p>
+
+            </div>
+
+
+            <!-- Dark Mode Toggle -->
+
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                title="Switch theme"
+            >
+
+                <span id="themeIcon" aria-hidden="true">🌙</span>
+
+            </button>
+
         </div>
-<button
-    id="themeToggle"
-    class="theme-toggle"
-    type="button"
-    aria-label="Switch to dark mode"
-    title="Switch theme"
->
-    <span id="themeIcon" aria-hidden="true">🌙</span>
-</button>
 
     </header>
 
-<main class ="container">
-    <section class="welcome">
-        <h2>Good Morning</h2>
-        <p>Small steps everyday lead to big changes.</p>
-    </section>
-    <div class="quote-card">
 
-    <h3>Daily Inspiration ✨</h3>
 
-    <p id="quoteText">Loading...</p>
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
 
-    <p id="quoteAuthor"></p>
+    <main class="container">
 
-</div>
-    <section class="stats">
-        <div class ="stat card">
-            <h3>Done Today</h3>
-            <p id="doneToday">0/0</p>
-        </div>
-        
-        <div class="stat card">
-            <h3>Best Streak</h3>
-              <p id="bestStreak">0 Days</p>
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <h2>Good Morning!</h2>
+
+            <p>Small steps every day lead to big changes.</p>
+
+        </section>
+
+
+
+        <!-- =================================
+             DAILY QUOTE
+        ================================== -->
+
+        <section class="quote-card" aria-label="Daily inspiration">
+
+            <h3>Daily Inspiration ✨</h3>
+
+            <p id="quoteText" aria-live="polite">
+                Loading...
+            </p>
+
+            <p id="quoteAuthor"></p>
+
+        </section>
+
+
+
+        <!-- =================================
+             SUMMARY STATISTICS
+        ================================== -->
+
+        <section class="stats" aria-label="Habit statistics">
+
+
+            <!-- Done Today -->
+
+            <div class="stat-card">
+
+                <h3>Done Today</h3>
+
+                <p id="doneToday">0/0</p>
+
             </div>
-        <div class="stat card">
-            <h3>This Week</h3>
-            <p id="thisWeek">0%</p>
-        </div>
-    </section>
-    <section class="weekly-section">
 
-    <h2>Weekly Progress</h2>
 
-    <p>Your habit completion over the last 7 days.</p>
 
-    <div id="weeklyChart" class="weekly-chart">
+            <!-- Best Streak -->
 
-        <!-- JavaScript will generate chart bars here -->
+            <div class="stat-card">
 
-    </div>
+                <h3>Best Streak</h3>
 
-</section>
-    <div class="add-habit-section">
+                <p id="bestStreak">0 Days</p>
 
-    <form id="habitForm">
+            </div>
 
-        <input
-            type="text"
-            id="habitInput"
-            placeholder="Enter a new habit..."
-        >
 
-        <button type="submit">Add Habit</button>
 
-    </form>
+            <!-- Weekly Progress -->
 
-    <div id="emojiPicker">
+            <div class="stat-card">
 
-        <button type="button" class="emoji-option selected" data-emoji="📚">📚</button>
+                <h3>This Week</h3>
 
-        <button type="button" class="emoji-option" data-emoji="🏃">🏃</button>
+                <p id="thisWeek">0%</p>
 
-        <button type="button" class="emoji-option" data-emoji="💧">💧</button>
+            </div>
 
-        <button type="button" class="emoji-option" data-emoji="🧘">🧘</button>
 
-        <button type="button" class="emoji-option" data-emoji="🎯">🎯</button>
+        </section>
 
-    </div>
 
-    <p id="formMessage"></p>
 
-</div>
-    <section class="habits">
-        <h2>My Daily Habits</h2>
-        <div class="filter-container">
+        <!-- =================================
+             WEEKLY PROGRESS CHART
+        ================================== -->
 
-      <button
-        class="filter-btn active"
-        data-filter="all"
-        aria-pressed="true">
-        All
-    </button>
+        <section class="weekly-section">
 
-    <button
-        class="filter-btn"
-        data-filter="done"
-        aria-pressed="false">
-        Done Today
-    </button>
+            <h2>Weekly Progress</h2>
 
-    <button
-        class="filter-btn"
-        data-filter="pending"
-        aria-pressed="false">
-        Pending
-    </button>
+            <p>Your habit completion over the last 7 days.</p>
 
-</div>
-        <div class="habit-grid" div id="habitsContainer">
-</div>
-        </div>
-    </section>
-</main>
-<!-- FOOTER -->
-<footer class="footer">
-    <p>Built with the CodGen Frontend Internship | codgen.in</p>
-</footer>
+
+            <div
+                id="weeklyChart"
+                class="weekly-chart"
+                role="group"
+                aria-label="Habit completion chart for the last seven days"
+            >
+
+                <!-- JavaScript will generate chart bars here -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             ADD NEW HABIT
+        ================================== -->
+
+        <section class="add-habit-section" aria-label="Add a new habit">
+
+
+            <form id="habitForm">
+
+                <input
+                    type="text"
+                    id="habitInput"
+                    placeholder="Enter a new habit..."
+                    aria-label="Enter your new habit"
+                    maxlength="50"
+                    required
+                >
+
+
+                <button type="submit">
+                    Add Habit
+                </button>
+
+            </form>
+
+
+
+            <!-- EMOJI PICKER -->
+
+            <div
+                id="emojiPicker"
+                role="group"
+                aria-label="Choose a habit emoji"
+            >
+
+                <button
+                    type="button"
+                    class="emoji-option selected"
+                    data-emoji="📚"
+                    aria-label="Books emoji"
+                    title="Reading"
+                >
+                    📚
+                </button>
+
+
+                <button
+                    type="button"
+                    class="emoji-option"
+                    data-emoji="🏃"
+                    aria-label="Running emoji"
+                    title="Exercise"
+                >
+                    🏃
+                </button>
+
+
+                <button
+                    type="button"
+                    class="emoji-option"
+                    data-emoji="💧"
+                    aria-label="Water drop emoji"
+                    title="Drink Water"
+                >
+                    💧
+                </button>
+
+
+                <button
+                    type="button"
+                    class="emoji-option"
+                    data-emoji="🧘"
+                    aria-label="Meditation emoji"
+                    title="Meditation"
+                >
+                    🧘
+                </button>
+
+
+                <button
+                    type="button"
+                    class="emoji-option"
+                    data-emoji="🎯"
+                    aria-label="Target emoji"
+                    title="Personal Goals"
+                >
+                    🎯
+                </button>
+
+            </div>
+
+
+
+            <!-- FORM VALIDATION MESSAGE -->
+
+            <p
+                id="formMessage"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             DAILY HABITS
+        ================================== -->
+
+        <section class="habits">
+
+            <h2>My Daily Habits</h2>
+
+
+
+            <!-- HABIT FILTERS -->
+
+            <div class="filter-container" role="group" aria-label="Filter habits">
+
+
+                <button
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true"
+                    type="button"
+                >
+
+                    All
+
+                </button>
+
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="done"
+                    aria-pressed="false"
+                    type="button"
+                >
+
+                    Done Today
+
+                </button>
+
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="pending"
+                    aria-pressed="false"
+                    type="button"
+                >
+
+                    Pending
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- HABIT CARDS GENERATED BY JAVASCRIPT -->
+
+            <div
+                class="habit-grid"
+                id="habitsContainer"
+                aria-live="polite"
+            >
+
+                <!-- Habit cards will appear here -->
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="footer">
+
+        <p>Built with the CodGen Frontend Internship | codgen.in</p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT CONNECTION -->
+
     <script src="script.js"></script>
+
+
 </body>
+
 </html>
