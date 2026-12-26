@@ -7,7 +7,7 @@ https://harshita1344.github.io/habitly/
 
 
 ##  Screenshot
-<img width="1000" height="800" alt="Screenshot 2026-12-26 233002" src="https://github.com/user-attachments/assets/a450161a-ded0-436d-96c0-0603a742a0ec" />
+<img width="450" height="230" alt="Screenshot 2026-12-26 233002" src="https://github.com/user-attachments/assets/a450161a-ded0-436d-96c0-0603a742a0ec" />
 
 
 
