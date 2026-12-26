@@ -8,6 +8,8 @@ https://harshita1344.github.io/habitly/
 
 ##  Screenshot
 <img width="450" height="230" alt="Screenshot 2026-12-26 233002" src="https://github.com/user-attachments/assets/a450161a-ded0-436d-96c0-0603a742a0ec" />
+<img width="450" height="230" alt="Screenshot 2026-12-26 233338" src="https://github.com/user-attachments/assets/12a23c1d-8203-4d26-a07a-def6caae5a65" />
+<img width="450" height="230" alt="Screenshot 2026-12-26 233406" src="https://github.com/user-attachments/assets/0be8d4ae-2ffd-499a-a5c3-6dc197d6439e" />
 
 
 
